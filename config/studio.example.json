@@ -1,0 +1,76 @@
+{
+  "$schema": "./studio.schema.json",
+  "_security_notice": "NUNCA coloque senhas, API keys, tokens OAuth ou chaves SSH neste arquivo. Copie para config/studio.json (gitignored) e aponte apenas para arquivos de segredo locais.",
+  "studio": {
+    "name": "Nome do Seu Estúdio",
+    "slug": "meu_estudio",
+    "language": "pt-BR",
+    "editorial_standard": "Padrão Editorial da Marca",
+    "target_audience": "Público-alvo principal do canal",
+    "contact_email": "contato@seudominio.com.br"
+  },
+  "paths": {
+    "docs_dir": "docs",
+    "brand_doc": "docs/MARCA.md",
+    "catalog_doc": "docs/CATALOGO.md",
+    "learnings_doc": "docs/APRENDIZADOS.md",
+    "brain_map_doc": "docs/MAPA_CEREBRO.md",
+    "adr_doc": "docs/DECISOES_ADR.md",
+    "skills_menu_file": "docs/cardapio_skills.json",
+    "episodes_dir": "episodios",
+    "sagas_dir": "sagas",
+    "delivery_dir": "Youtube",
+    "delivery_episodes_dir": "Youtube/episodios",
+    "delivery_shorts_dir": "Youtube/shorts",
+    "delivery_art_dir": "Youtube/artes",
+    "backup_videos_dir": "youtube2",
+    "readonly_archive_dir": "",
+    "site_dir": "site",
+    "launch_dir": "lancamento",
+    "strategy_dir": "estrategia",
+    "experiments_tsv": "estrategia/EXPERIMENTOS.tsv"
+  },
+  "secrets_refs": {
+    "env_file": "chaves.env",
+    "youtube_client_secret_file": "youtube_client_secret.json",
+    "youtube_token_file": "youtube_token.json",
+    "ssh_key_path": "~/.ssh/id_ed25519"
+  },
+  "web": {
+    "domain": "seudominio.com.br",
+    "url": "https://seudominio.com.br",
+    "repo_url": "https://github.com/seu-usuario/seu-site",
+    "vps_host": "SEU_IP_VPS",
+    "vps_user": "root",
+    "vps_deploy_script": "/opt/meu-site/deploy.sh",
+    "vps_container_name": "meu_site_web",
+    "vps_caddy_file": "/etc/caddy/sites/meu-site.caddy",
+    "vps_protected_dirs": []
+  },
+  "channels": {
+    "youtube": {
+      "handle": "@SeuCanalOficial",
+      "url": "https://www.youtube.com/@SeuCanalOficial",
+      "channel_id": "UC_SEU_CHANNEL_ID",
+      "main_playlist_id": "PL_SUA_PLAYLIST_ID",
+      "schedule_weekday_local": "17:00",
+      "schedule_weekend_local": "09:30",
+      "timezone": "America/Sao_Paulo"
+    },
+    "instagram": {
+      "handle": "@seucanal",
+      "url": "https://www.instagram.com/seucanal",
+      "vps_scheduler_dir": "/opt/meu-estudio-distribuir",
+      "vps_timezone": "Etc/UTC"
+    },
+    "tiktok": {
+      "handle": "@seucanal",
+      "status": "planejado"
+    }
+  },
+  "engine_repo": {
+    "remote_url": "https://github.com/seu-usuario/EsteiraVideo.git",
+    "local_staging_dir": "",
+    "dlp_forbidden_terms": []
+  }
+}

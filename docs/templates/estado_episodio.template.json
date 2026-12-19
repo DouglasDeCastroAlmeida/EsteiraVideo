@@ -1,0 +1,34 @@
+{
+  "saga": "Nome da Saga",
+  "episodio": "01",
+  "titulo": "Título do Episódio",
+  "etapas": {
+    "01_ideacao_grill": {
+      "status": "pendente"
+    },
+    "02_biblia_e_storyboard": {
+      "status": "pendente"
+    },
+    "03_keyframes_3d": {
+      "status": "pendente"
+    },
+    "04_audios_tts": {
+      "status": "pendente"
+    },
+    "05_gate2_midia_base": {
+      "status": "pendente"
+    },
+    "06_clipes_flow": {
+      "status": "pendente"
+    },
+    "07_montagem_e_embalagem": {
+      "status": "pendente"
+    },
+    "08_auditoria_dupla_gate3": {
+      "status": "pendente"
+    },
+    "09_teaser_9x16": {
+      "status": "pendente"
+    }
+  }
+}

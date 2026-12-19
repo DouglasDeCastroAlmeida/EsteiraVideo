@@ -1,0 +1,298 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-19",
+  "policy": {
+    "core": "Obrigatoria para a estacao operar. Deve estar instalada no workspace ou global.",
+    "recomendada": "Aumenta muito a qualidade ou velocidade; instalar quando a estacao atingir maturidade.",
+    "opcional": "Sob demanda; nao precisa estar instalada ate que o criador decida usar o recurso."
+  },
+  "stations": {
+    "estacao-0": {
+      "name": "Estação 0 — Agente Orquestrador",
+      "mission": "Governança da agência, sincronização de chats, segundo cérebro, revisão externa, arquitetura e publicação do motor no GitHub.",
+      "commands": ["/orquestrador", "/sincronizar-chats", "/revisao-externa", "/cardapio", "/publicar-esteira"],
+      "skills": [
+        {
+          "id": "orquestrador",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/orquestrador)",
+          "when_to_use": "Abrir painel executivo da agência, checar gargalos e orquestrar passagens de bastão."
+        },
+        {
+          "id": "sincronizar-chats",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/sincronizar-chats)",
+          "when_to_use": "Varrer chats das Estações 1–4, coletar aprendizados novos e consolidar no Segundo Cérebro."
+        },
+        {
+          "id": "revisao-externa",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/revisao-externa)",
+          "when_to_use": "Gerar dossiê crítico para outro provedor de IA (Claude/Muse/GPT) e curar o retorno."
+        },
+        {
+          "id": "cardapio",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/cardapio)",
+          "when_to_use": "Consultar e recomendar skills disponíveis ou opcionais para qualquer Estação."
+        },
+        {
+          "id": "publicar-esteira",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/publicar-esteira)",
+          "when_to_use": "Exportar evoluções do motor para o repositório GitHub com trava anti-vazamento (DLP)."
+        },
+        {
+          "id": "graphify",
+          "tier": "recomendada",
+          "scope": "global",
+          "source": "pip install graphifyy",
+          "when_to_use": "Manter grafo local do repositório e consultar arquitetura sem gastar tokens lendo arquivos brutos."
+        },
+        {
+          "id": "archify",
+          "tier": "recomendada",
+          "scope": "global",
+          "source": "https://github.com/tt-a1i/archify",
+          "when_to_use": "Gerar mapa HTML interativo autossuficiente da arquitetura e jornada da agência."
+        },
+        {
+          "id": "writing-for-agents",
+          "tier": "recomendada",
+          "scope": "global",
+          "source": "https://github.com/mattpocock/skills",
+          "when_to_use": "Refinar AGENTS.md e SKILL.md mantendo instruções enxutas e sem ambiguidade."
+        },
+        {
+          "id": "prompt-architect",
+          "tier": "opcional",
+          "scope": "global",
+          "source": "prompt-architect plugin/skill",
+          "when_to_use": "Desenhar ou auditar novos agentes especializados com Modo Grill e guardrails rígidos."
+        }
+      ]
+    },
+    "estacao-1": {
+      "name": "Estação 1 — Agente de Produção Audiovisual",
+      "mission": "Ideação, Bíblia da Saga, Storyboard, Keyframes 3D, TTS, Google Flow, Montagem, Embalagem, QA, Teasers 9:16 e Thumbnails.",
+      "commands": ["/status-producao", "/nova-saga", "/novo-episodio", "/produzir-ep", "/cardapio"],
+      "skills": [
+        {
+          "id": "novel-series-studio",
+          "tier": "core",
+          "scope": "global",
+          "source": "https://github.com/DouglasDeCastroAlmeida/EsteiraVideo",
+          "when_to_use": "Esteira 3D completa de episódios, QA Agentic, anti-drift e fábrica de Teasers 9:16."
+        },
+        {
+          "id": "grilling",
+          "tier": "core",
+          "scope": "global",
+          "source": "https://github.com/mattpocock/skills (grill-me)",
+          "when_to_use": "Ideação socrática antes de criar novas sagas ou arcos narrativos."
+        },
+        {
+          "id": "hyperframes",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "HyperFrames CLI / skills",
+          "when_to_use": "Criar Title Cards, End Cards e CTAs lossless (-c copy) para episódios e teasers."
+        },
+        {
+          "id": "captions-overlay",
+          "tier": "recomendada",
+          "scope": "workspace",
+          "source": "HyperFrames ecosystem",
+          "when_to_use": "Projetar legendas overlay limpas em composições HyperFrames."
+        },
+        {
+          "id": "motion-doctrine",
+          "tier": "recomendada",
+          "scope": "workspace",
+          "source": "HyperFrames ecosystem",
+          "when_to_use": "Garantir continuidade de movimento e ritmo cinematográfico em vinhetas e cartões."
+        },
+        {
+          "id": "seam-craft",
+          "tier": "recomendada",
+          "scope": "workspace",
+          "source": "HyperFrames ecosystem",
+          "when_to_use": "Evitar flash branco e falhas de transição em composições de múltiplas cenas."
+        },
+        {
+          "id": "media-use",
+          "tier": "opcional",
+          "scope": "workspace",
+          "source": "HyperFrames ecosystem",
+          "when_to_use": "Tratar cor, áudio, recortes e mídia local quando a produção pedir recursos extras."
+        },
+        {
+          "id": "ghost-editor",
+          "tier": "opcional",
+          "scope": "workspace",
+          "source": "https://github.com/...",
+          "when_to_use": "Editar vídeos talking-head verticais (bastidores do criador ou vídeos explicativos)."
+        },
+        {
+          "id": "remotion-best-practices",
+          "tier": "opcional",
+          "scope": "workspace",
+          "source": "Remotion skills",
+          "when_to_use": "Quando um novo formato da agência usar vídeos programáticos em React/Remotion."
+        },
+        {
+          "id": "gemini-api-cli",
+          "tier": "opcional",
+          "scope": "global",
+          "source": "gemini-api plugin",
+          "when_to_use": "Gerar mídia, transcrição ou TTS rápido direto via CLI do Gemini."
+        }
+      ]
+    },
+    "estacao-2": {
+      "name": "Estação 2 — Agente de Engenharia Web & Infra",
+      "mission": "Site oficial, design editorial anti-slop, SEO técnico, performance, acessibilidade, GitHub e deploy isolado na VPS.",
+      "commands": ["/status-site", "/site-deploy", "/cardapio"],
+      "skills": [
+        {
+          "id": "modern-web-guidance",
+          "tier": "core",
+          "scope": "global",
+          "source": "modern-web-guidance plugin",
+          "when_to_use": "Obrigatória antes de qualquer alteração HTML/CSS/JS moderno."
+        },
+        {
+          "id": "tdd",
+          "tier": "core",
+          "scope": "global",
+          "source": "https://github.com/mattpocock/skills",
+          "when_to_use": "Desenvolvimento guiado por testes na etapa de implementação."
+        },
+        {
+          "id": "code-review",
+          "tier": "core",
+          "scope": "global",
+          "source": "https://github.com/mattpocock/skills",
+          "when_to_use": "Revisão independente de padrões e especificação antes de qualquer merge."
+        },
+        {
+          "id": "debug-optimize-lcp",
+          "tier": "recomendada",
+          "scope": "global",
+          "source": "chrome-devtools-plugin",
+          "when_to_use": "Otimizar Core Web Vitals (LCP/CLS/INP) do site em produção."
+        },
+        {
+          "id": "a11y-debugging",
+          "tier": "recomendada",
+          "scope": "global",
+          "source": "chrome-devtools-plugin",
+          "when_to_use": "Auditar contraste, foco por teclado, ARIA e acessibilidade do site."
+        },
+        {
+          "id": "chrome-devtools",
+          "tier": "recomendada",
+          "scope": "global",
+          "source": "chrome-devtools-plugin",
+          "when_to_use": "Inspecionar rede, console e layout ao vivo durante validação."
+        },
+        {
+          "id": "unslop / impeccable",
+          "tier": "opcional",
+          "scope": "external",
+          "source": "https://github.com/heydamir/unslop | https://impeccable.style/docs/",
+          "when_to_use": "Refinar direção de arte do site e eliminar aparência genérica de IA."
+        },
+        {
+          "id": "hallmark / hairline",
+          "tier": "opcional",
+          "scope": "external",
+          "source": "https://github.com/nutlope/hallmark | https://github.com/lucasmarkes/hairline",
+          "when_to_use": "Elevar micro-detalhes tipográficos, bordas finas e acabamento visual."
+        }
+      ]
+    },
+    "estacao-3": {
+      "name": "Estação 3 — Agente de Distribuição & Redes",
+      "mission": "SEO de canais, publicação/agendamento YouTube e Instagram, cron na VPS, rotina YouTube Studio e coleta diária de métricas.",
+      "commands": ["/status-rotina", "/distribuir", "/cardapio"],
+      "skills": [
+        {
+          "id": "distribuir",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/distribuir)",
+          "when_to_use": "Publicar, agendar e otimizar SEO em YouTube, Instagram Reels e TikTok."
+        },
+        {
+          "id": "status-rotina",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/status-rotina)",
+          "when_to_use": "Auditar YouTube + VPS, coletar métricas diárias e rodar pendências do Studio em lote."
+        },
+        {
+          "id": "automation",
+          "tier": "opcional",
+          "scope": "global",
+          "source": "Antigravity builtin",
+          "when_to_use": "Criar rotinas agendadas recorrentes de auditoria ou lembretes de publicação."
+        },
+        {
+          "id": "canva",
+          "tier": "opcional",
+          "scope": "marketplace",
+          "source": "antigravity-plugins-partners/plugin/canva",
+          "when_to_use": "Criar carrosséis, stories ou peças sociais extras quando a marca pedir."
+        }
+      ]
+    },
+    "estacao-4": {
+      "name": "Estação 4 — Agente de Negócios & Monetização",
+      "mission": "Escada de receita em 5 camadas (YPP, Livro, Kits Pedagógicos, Clube, Parcerias), análise de métricas e experimentos comerciais.",
+      "commands": ["/status-negocios", "/monetizar", "/cardapio"],
+      "skills": [
+        {
+          "id": "monetizar",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/monetizar)",
+          "when_to_use": "Planejar produtos digitais, funis e metas comerciais no padrão ético da marca."
+        },
+        {
+          "id": "status-negocios",
+          "tier": "core",
+          "scope": "workspace",
+          "source": "EsteiraVideo (.agents/skills/status-negocios)",
+          "when_to_use": "Auditar as 5 camadas de receita cruzando catálogo, métricas e experimentos."
+        },
+        {
+          "id": "research",
+          "tier": "recomendada",
+          "scope": "global",
+          "source": "https://github.com/mattpocock/skills",
+          "when_to_use": "Pesquisar benchmarks de mercado, políticas YPP/COPPA, BNCC e precificação."
+        },
+        {
+          "id": "stripe",
+          "tier": "opcional",
+          "scope": "marketplace",
+          "source": "antigravity-plugins-partners/plugin/stripe",
+          "when_to_use": "Integrar checkout de livros, kits pedagógicos ou assinatura do Clube de Famílias."
+        },
+        {
+          "id": "gsheets",
+          "tier": "opcional",
+          "scope": "marketplace",
+          "source": "antigravity-plugins-official/plugin/gsheets",
+          "when_to_use": "Exportar DRE, métricas mensais e funil comercial para planilhas."
+        }
+      ]
+    }
+  }
+}

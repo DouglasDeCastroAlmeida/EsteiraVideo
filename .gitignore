@@ -1,5 +1,18 @@
-﻿__pycache__/
-*.pyc
+# Configuração local e segredos (NUNCA versionar)
+config/studio.json
+chaves.env
 .env
-*.env
+.env.*
+youtube_client_secret.json
+youtube_token.json
+*.pem
+*.key
+id_ed25519*
+docs/.sync_cursor.json
 
+# Artefatos locais e caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+graphify-out/
