@@ -8,7 +8,7 @@
 ## 1. Arquitetura de Isolamento por Estações
 - Execute cada departamento em **conversa limpa e dedicada**. Não misture governança, produção audiovisual, engenharia web, distribuição social e monetização na mesma janela de contexto.
 - Leia primeiro o índice fino `docs/MAPA_CEREBRO.md` (`< 120` linhas) e abra arquivos profundos apenas sob demanda.
-- **Contrato de Passagem de Bastão:** não avance etapas sem cumprir o checklist anterior e atualizar os arquivos de estado (`estado.json`, `docs/CATALOGO.md`, `docs/APRENDIZADOS.md`).
+- **Contrato de Passagem de Bastão & Single-Writer:** registre toda passagem de bastão em `docs/handoffs.jsonl`, valide contratos via `scripts/validar_estado.py` e respeite o dono único por arquivo (`estado.json` / `LEDGER_PRODUCAO.tsv` = Estação 1; `site/*` = Estação 2; `lancamento/*` = Estação 3; `estrategia/MONETIZACAO.md` = Estação 4).
 
 ---
 
@@ -17,7 +17,7 @@
 | Estação | Escopo Exclusivo | Comandos `/` | Entradas Principais | Saídas |
 | :--- | :--- | :--- | :--- | :--- |
 | **Estação 0 — Orquestrador** | Governança, sincronização de chats, Segundo Cérebro, validação cross-model, cardápio de skills, arquitetura e publicação do Motor | `/orquestrador`, `/sincronizar-chats`, `/revisao-externa`, `/cardapio`, `/publicar-esteira` | `docs/MAPA_CEREBRO.md`, `config/studio.json`, `docs/DECISOES_ADR.md`, `estrategia/EXPERIMENTOS.tsv` | Painel executivo, aprendizados consolidados, ADRs, mapa Archify e releases seguros no GitHub |
-| **Estação 1 — Produção Audiovisual** | Ideação (`grill-me`), Bíblia, Storyboard, Keyframes 3D, TTS, Google Flow, Montagem, Embalagem lossless, QA Agentic, Teasers `9:16` e Thumbnails | `/status-producao`, `/nova-saga`, `/novo-episodio`, `/produzir-ep`, `/cardapio` | `config/studio.json`, `docs/MARCA.md`, Bíblia da Saga, `estado.json` | Episódio `16:9`, Teasers/Reels `9:16`, Thumbnails e `estado.json` atualizado |
+| **Estação 1 — Produção Audiovisual** | Ideação (`grill-me`), Bíblia, Storyboard, Keyframes 3D, TTS, Vídeo 3D (Gemini Web Neon Alto / Flow fallback), Montagem sub-pixel, Embalagem lossless, QA Agentic, Teasers `9:16` e Thumbnails | `/status-producao`, `/nova-saga`, `/novo-episodio`, `/produzir-ep`, `/cardapio` | `config/studio.json`, `docs/MARCA.md`, Bíblia da Saga, `estado.json` | Episódio `16:9`, Teasers/Reels `9:16`, Thumbnails, `.srt`, `LEDGER_PRODUCAO.tsv` e `estado.json` |
 | **Estação 2 — Engenharia Web & Infra** | Site oficial, design anti-slop, SEO técnico, performance, acessibilidade, Git e deploy isolado na VPS | `/status-site`, `/site-deploy`, `/cardapio` | `config/studio.json`, `site/DESIGN.md`, `docs/CATALOGO.md` | Código versionado e publicado em produção com rollback seguro |
 | **Estação 3 — Distribuição & Redes** | SEO de canais, publicação/agendamento YouTube e Instagram, cron na VPS, rotina YouTube Studio e coleta diária de métricas | `/status-rotina`, `/distribuir`, `/cardapio` | `config/studio.json`, `docs/CATALOGO.md`, `lancamento/` | Publicações agendadas, métricas diárias e `docs/CATALOGO.md` atualizado |
 | **Estação 4 — Negócios & Monetização** | Escada de receita em 5 camadas, análise de métricas e experimentos comerciais éticos | `/status-negocios`, `/monetizar`, `/cardapio` | `config/studio.json`, `docs/CATALOGO.md`, `lancamento/metricas_diarias.csv`, `estrategia/EXPERIMENTOS.tsv` | Planos em `estrategia/` e passagens de bastão |

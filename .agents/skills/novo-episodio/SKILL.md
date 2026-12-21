@@ -23,7 +23,9 @@ Siga estritamente `AGENTS.md`, `config/studio.json` e a skill `novel-series-stud
 2. **Máquina de Estado:** copie `docs/estado_episodio.template.json` para `<pasta_ep>/estado.json` e preencha os metadados do episódio.
 3. **Roteiro & Storyboard Blindado:** gere `storyboard_<slug>.md` dentro da pasta do episódio seguindo todas as regras de `novel-series-studio` e `docs/APRENDIZADOS.md`:
    - Separe `[NARRAÇÃO EM OFF]` (planos sem fala labial) de `[DIÁLOGO EM CENA]` (1 falante por cena, 10–14 palavras).
-   - Inclua **Blindagem Vocal Explícita** (gênero + idade + timbre + exclusão) em todos os prompts do Google Flow.
+   - **Roteiro Enxuto & Arco Variado (ADR-007):** corte `20–30%` de narração redundante (*se a imagem mostra, a narração cala ou adiciona dado novo*), varie a estrutura dramática (não repita sempre a mesma fórmula) e use biblioteca variada de enquadramentos.
+   - **Continuidade Blindada:** inclua estado exato do Colar de Sementes cena a cena, escala oficial travada do Guardião e conferência obrigatória do Bioma/Guardião/Valor contra o livro-base e `docs/CATALOGO.md`.
+   - Inclua **Blindagem Vocal Explícita** (gênero + idade + timbre + exclusão) em todos os prompts de vídeo (Gemini Web Neon Alto / Google Flow fallback).
    - Inclua continuidade visual de objetos/personagens entre cenas.
    - Defina a pergunta oficial do End Card conforme `docs/MARCA.md`.
 4. **Atualização de Estado:** atualize `01_ideacao_grill` e `02_biblia_e_storyboard` no `estado.json` e apresente o **Gate 1** para aprovação do criador.
@@ -31,5 +33,5 @@ Siga estritamente `AGENTS.md`, `config/studio.json` e a skill `novel-series-stud
 ## Checklist de Saída (Gate 1)
 - [ ] `estado.json` criado e preenchido
 - [ ] Vozes 100% conformes à Bíblia da Saga
-- [ ] Prompts Flow com blindagem vocal e zero texto na tela
+- [ ] Prompts de vídeo (Gemini Web Neon Alto / Flow fallback) com blindagem vocal e zero texto na tela
 - [ ] Aprovação explícita do criador antes de gerar mídia

@@ -40,15 +40,15 @@ Esteira completa e validada em produção real para transformar histórias/livro
 
 > **GATE 2 (Aprovação de Mídia-Base):** Apresente keyframes e amostras de voz/trilha antes de gerar os clipes 3D.
 
-### Fase 5 — Animação & Lip-Sync (Google Flow / Veo)
-- Gerar apenas as cenas com atuação/diálogo no Flow; manter narrações descritivas em planos limpos sem fala labial (que depois também abastecem os Teasers!).
-- **Checklist Obrigatório do Google Flow (Antes de Gastar Créditos):**
-  1. **Conferir o Modelo/Motor de Vídeo:** verificar manualmente no seletor do Flow qual motor está ativo (ex.: **Veo 3 / Veo 3.1** no padrão dos episódios anteriores — não deixar no padrão automático/Omni por engano sem intenção).
-  2. **Formato e Duração:** travar **`16:9`**, **`1080p` (Full HD)** e **`8s`** (para caber a fala inteira sem cortar).
-  3. **Start Frame Obrigatório:** anexar sempre o keyframe 3D aprovado (`cena_XX.jpg`) em **Frames to Video**.
-  4. **Blindagem Vocal Explícita no Prompt:** como o Flow não aceita arquivo de voz de referência, incluir sempre **gênero + idade + timbre + exclusão explícita** (ex.: `unmistakable 9-year-old Brazilian BOY voice, male child voice, NOT female, NOT adult` para Apoêna; `deep, theatrical, raspy ADULT MALE villain voice` para Barão Cinza).
-  5. **1 Falante por Cena & Zero Texto:** declarar claramente qual personagem fala e manter os demais silenciosos (sem usar a palavra `"mouth"` perto de personagens silenciosos), terminando com `No subtitles, no on-screen text.`
-  6. **Cinturão Anti-Desperdício:** se o visual/lip-sync vier excelente mas o timbre da voz variar, **não regerar gastando créditos** — corrigir na Fase 7 via re-dublagem cirúrgica anti-drift (`Gemini TTS` da Bíblia + `-c:v copy`).
+### Fase 5 — Animação & Lip-Sync (**1ª Opção: Gemini Web — Neon Alto** | *2ª Opção: Google Flow / Veo 3.1*)
+- **1ª Opção Oficial (Validada no Ep. 06 — 100% de aprovação de primeira):** gerar clipes via **Gemini Web (modelo Neon no modo Alto)** anexando o Start Frame `cena_XX.jpg` com o Template V2. Entrega **`10s` (`24fps`, `AAC 48kHz`, zero marca-d'água)**, melhor aderência de direção de câmera, física de objetos mais estável e menos troca de falante; na montagem (Fase 6), o FFmpeg aplica upscale `Lanczos` limpo de `720p` → `1080p`.
+- **2ª Opção / Fallback (Google Flow — Veo 3.1):** usar quando a cota diária do Gemini Web encerrar; conferir manualmente **`Veo 3 / Veo 3.1`**, **`16:9`**, **`1080p`** e **`8s`** em **Frames to Video**.
+- Gerar apenas as cenas com atuação/diálogo; manter narrações descritivas em planos limpos sem fala labial (que depois também abastecem os Teasers!).
+- **Checklist Obrigatório de Geração (Antes de Gastar Créditos):**
+  1. **Start Frame Obrigatório:** anexar sempre o keyframe 3D aprovado (`cena_XX.jpg`).
+  2. **Blindagem Vocal Explícita no Prompt:** incluir sempre **gênero + idade + timbre + exclusão explícita** (ex.: `unmistakable 9-year-old Brazilian BOY voice, male child voice, NOT female, NOT adult` para Apoêna; `deep, theatrical, raspy ADULT MALE villain voice` para Barão Cinza).
+  3. **1 Falante por Cena & Zero Texto:** declarar claramente qual personagem fala, manter ouvintes com estado físico positivo fechado (nunca usar `"does not talk"`), terminando com `Exclude: subtitles, on-screen text, background music...`
+  4. **Cinturão Anti-Desperdício:** se o visual/lip-sync vier excelente mas o timbre da voz variar, **não regerar** — corrigir na Fase 7 via re-dublagem cirúrgica anti-drift (`Gemini TTS` da Bíblia + `-c:v copy`).
 
 ### Fase 6 — Embalagem Lossless (HyperFrames + FFmpeg `-c copy`)
 - Sempre preservar o vídeo original em `youtube2/` antes de embalar.

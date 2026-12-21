@@ -1,0 +1,1 @@
+{"id": "HO-001", "ts": "2026-01-01T00:00:00-03:00", "from": "estacao-0", "to": "estacao-1", "priority": "MEDIA", "status": "PENDENTE", "title": "Exemplo de passagem de bastao", "details": "Descreva a entrega esperada e os arquivos de referencia.", "refs": ["docs/CATALOGO.md"]}

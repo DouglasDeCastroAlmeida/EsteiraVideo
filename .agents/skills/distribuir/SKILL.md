@@ -25,7 +25,9 @@ Siga estritamente `AGENTS.md`, `config/studio.json`, `docs/MARCA.md`, `docs/CATA
 ## Procedimento por Canal
 
 ### 1. YouTube (`channels.youtube.handle`)
-- **Upload e Agendamento:** use `scripts/publicar_youtube.py` (YouTube Data API v3, `--dry-run` obrigatório antes de enviar).
+- **Gate Obrigatório `Metadados × Vídeo Final` (ADR-007):** antes de qualquer upload ou agendamento, rode `python scripts/validar_estado.py` e confira **bioma, guardião, valor e padrão de título** contra o livro-base/storyboard e o vídeo/áudio final (proibido gerar metadados de memória).
+- **Legendas Manuais (`.srt`) Obrigatórias:** subir legenda `.srt` revisada (grafia correta do protagonista, gênero e biomas) em 100% dos episódios antes da estreia.
+- **Upload e Agendamento Idempotente:** use `scripts/publicar_youtube.py` (YouTube Data API v3, `--dry-run` obrigatório e checagem por chave idempotente em `<paths.launch_dir>/youtube_publicados.json` antes de enviar).
 - **Otimização SEO em Lote:** use `scripts/otimizar_seo_youtube.py` (`--dry-run` antes) para trailer, idioma `studio.language`, descrição da playlist (`channels.youtube.main_playlist_id`), links e tags.
 - **Horários Padrão:** `channels.youtube.schedule_weekday_local` dias úteis; `channels.youtube.schedule_weekend_local` sábados e domingos (`channels.youtube.timezone`).
 - **Retenção em Cadeia (YouTube Studio via `browser` em lote):** configure Card aos `0:15` (episódio anterior ou playlist), Tela Final nos últimos `7s` (Inscrever-se + próximo episódio/playlist) e **Vídeo relacionado** nos Shorts após o episódio ficar público.

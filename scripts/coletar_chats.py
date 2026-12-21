@@ -156,23 +156,26 @@ def extract_transcript_delta(
                     entry = json.loads(raw_line)
                 except ValueError:
                     continue
-                role = str(entry.get("role") or entry.get("type") or "").lower()
+                role = str(entry.get("role") or "").lower()
+                etype = str(entry.get("type") or "").upper()
                 text = ""
-                if isinstance(entry.get("text"), str):
-                    text = entry["text"]
-                elif isinstance(entry.get("content"), str):
-                    text = entry["content"]
-                elif isinstance(entry.get("message"), str):
-                    text = entry["message"]
+                if etype == "USER_INPUT" or "user" in role:
+                    raw_t = entry.get("content") or entry.get("text") or entry.get("message") or ""
+                    if isinstance(raw_t, str):
+                        text = raw_t
+                elif etype == "PLANNER_RESPONSE" or "model" in role or "assistant" in role:
+                    raw_t = entry.get("response") or entry.get("content") or entry.get("text") or ""
+                    if isinstance(raw_t, str):
+                        text = raw_t
                 text = re.sub(r"<ADDITIONAL_METADATA>.*?</ADDITIONAL_METADATA>", "", text, flags=re.S)
                 text = re.sub(r"</?USER_REQUEST>", "", text)
                 text = " ".join(text.split())
                 if not text:
                     continue
-                if "user" in role:
+                if etype == "USER_INPUT" or "user" in role:
                     user_msgs.append(text[:220])
-                elif "model" in role or "assistant" in role:
-                    assistant_msgs.append(text[:260])
+                else:
+                    assistant_msgs.append(text[:240])
     except OSError:
         return False, start_line, [], []
 

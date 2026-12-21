@@ -12,16 +12,16 @@ description: >-
 
 ## Procedimento em 2 Camadas (Universal + Local Antigravity)
 
-### 1. Executar o Coletor Determinístico (Delta por Cursor)
-Execute o script de coleta para ler apenas o que mudou desde a última sincronização (`docs/.sync_cursor.json`):
+### 1. Validar Contratos & Ler Hand-offs Tipados (Fonte Primária — ADR-007)
+Execute primeiro o validador de estado e leia `docs/handoffs.jsonl` (eventos tipados entre Estações):
 
 ```powershell
+python scripts/validar_estado.py
 python scripts/coletar_chats.py
 ```
 
-- **Camada Universal (qualquer IDE/usuário do template):** detecta arquivos `.md` e `.json` modificados no workspace (`docs/`, `episodios/`, `lancamento/`, `estrategia/`, `site/`, `.agents/skills/`).
-- **Camada Antigravity Local:** consulta a API local `ConversationService/ListConversations` (usando `ANTIGRAVITY_LS_ADDRESS` e `ANTIGRAVITY_CSRF_TOKEN`) e extrai somente o *delta* das mensagens de usuário e resumos finais dos `transcript.jsonl` dos chats irmãos do mesmo projeto (ignorando subagentes e sem ler logs inteiros).
-- Se o sandbox bloquear a chamada HTTP local ao `ConversationService`, execute o comando com fallback direto nos arquivos `transcript.jsonl` mais recentes ou peça aprovação única para a chamada local.
+- **Fonte Primária (Universal):** `docs/handoffs.jsonl`, arquivos `.md`/`.json`/`.tsv` modificados e saída de `scripts/validar_estado.py`.
+- **Auditoria Complementar Local (Antigravity):** `scripts/coletar_chats.py` consulta `ConversationService/ListConversations` e lê apenas o *delta* das mensagens (`USER_INPUT` + `PLANNER_RESPONSE`) dos chats irmãos para capturar aprendizados implícitos não registrados em `docs/handoffs.jsonl`.
 
 ### 2. Análise & Curadoria pela Estação 0
 Com o relatório enxuto gerado pelo script, avalie:
