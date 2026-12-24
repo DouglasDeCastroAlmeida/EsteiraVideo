@@ -33,14 +33,17 @@ Siga estritamente `AGENTS.md`, `config/studio.json`, `docs/MARCA.md`, `docs/CATA
 - **Retenção em Cadeia (YouTube Studio via `browser` em lote):** configure Card aos `0:15` (episódio anterior ou playlist), Tela Final nos últimos `7s` (Inscrever-se + próximo episódio/playlist) e **Vídeo relacionado** nos Shorts após o episódio ficar público.
 - **Comentário Fixado:** publique e fixe a pergunta oficial do episódio conforme `docs/MARCA.md`.
 
-### 2. Instagram Reels (`channels.instagram.handle`) & TikTok (`channels.tiktok.handle`)
+### 2. Instagram Reels (`channels.instagram.handle`) & Outras Redes Verticais
 - Use os arquivos finais de `paths.delivery_shorts_dir` (`1080x1920`, Zero Boca Muda, legendas verbatim).
 - **Publicação automatizada no Instagram:** use `scripts/publicar_instagram.py` (*Resumable Upload* via `rupload.facebook.com`, sem servidor de mídia) ou agende na VPS em `channels.instagram.vps_scheduler_dir` via `crontab` (atenção ao fuso `channels.instagram.vps_timezone` vs. fuso local).
-- **Legenda nativa por rede:**
-  - **Instagram Reels:** gancho de 1 linha + contexto editorial (`studio.editorial_standard`) + pergunta de engajamento + CTA para o link na bio (`web.domain` / `channels.youtube.handle`) + 5–8 hashtags de nicho.
-  - **TikTok:** gancho curto (até 120 caracteres) + 4–5 hashtags diretas + comentário fixado direcionando para o YouTube (`channels.youtube.handle`).
+- **Regra de Funil (1 Destino Único):** toda legenda e CTA em redes de descoberta deve apontar para **1 único destino principal** (episódio completo no canal principal `channels.youtube.handle`), sem diluir cliques entre múltiplos links; não abrir novos canais (ex.: TikTok) enquanto o funil primário não comprovar conversão.
+- **Legenda nativa:** gancho/conflito em 1 linha + 1 pergunta direta de engajamento + CTA único no fim para `channels.youtube.handle` + 5–8 hashtags de nicho.
 
-### 3. Rotina em Lote & Atualização de Catálogo (`/status-rotina`)
+### 3. Triagem & Resposta de Comentários (Instagram + YouTube com Aprovação Humana)
+- Use `scripts/gerenciar_comentarios.py` (`--listar --json`, `--responder-um` e marcação `IGNORADO` com trava idempotente em `<paths.launch_dir>/comentarios_respondidos.json`) respeitando `<paths.launch_dir>/perfis_conhecidos.json` (tom próximo/natural para família e amigos; funil de 1 destino para visitantes novos).
+- **Automação 24×7 na VPS via `agy remote-control`:** rode o `schedule` nativo (`IsDaemon: true`) **dentro da própria sessão** do chat dedicado na VPS (nunca via `agy -p` externo, que fica fora do cache mobile/web). Exija sempre aprovação humana (`Aprovado`) antes de responder; marque comentários negativos/trolls como `IGNORADO` para não reaparecerem.
+
+### 4. Rotina em Lote & Atualização de Catálogo (`/status-rotina`)
 - Ao receber *"rodar pendências do Studio"* ou `/status-rotina`:
   1. Audite ao vivo YouTube (API v3) + VPS (`<channels.instagram.vps_scheduler_dir>/cron.log`).
   2. Execute via `browser` os vínculos de *Vídeo relacionado* e comentários fixados de todos os episódios já públicos pendentes em `<paths.launch_dir>/agenda_distribuicao.md`.

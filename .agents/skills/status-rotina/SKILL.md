@@ -25,6 +25,7 @@ description: >-
 3. **Auditar Instagram na VPS (`web.vps_host`) & Coletar Métricas Diárias:**
    - Ler `<channels.instagram.vps_scheduler_dir>/cron.log` e `<channels.instagram.vps_scheduler_dir>/lancamento/instagram_publicados.json` via SSH (nunca exibir tokens ou `secrets_refs.env_file`).
    - Sincronizar novos Reels publicados para `<paths.launch_dir>/instagram_publicados.json` local e `docs/CATALOGO.md`.
+   - Conferir comentários pendentes via `python scripts/gerenciar_comentarios.py --listar` (ou status da triagem na VPS) e manter `<paths.launch_dir>/comentarios_respondidos.json` sincronizado.
    - Executar `python scripts/coletar_metricas.py` para empilhar a fotografia diária em `<paths.launch_dir>/metricas_diarias.csv` e atualizar `<paths.launch_dir>/comparativo_estrategia.md`.
 4. **Identificar Pendências de Pós-Estreia (YouTube Studio):**
    - Listar todos os episódios já `public` cujo Short ainda não tem *Vídeo relacionado* vinculado ou cujo comentário fixado está ausente (`comments == 0`).
