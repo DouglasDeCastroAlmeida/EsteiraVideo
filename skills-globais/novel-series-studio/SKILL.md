@@ -26,7 +26,8 @@ Esteira completa e validada em produção real para transformar histórias/livro
 - Ver template e checklist em [references/biblia-e-guardrails.md](references/biblia-e-guardrails.md).
 
 ### Fase 2 — Roteiro & Storyboard Blindado
-- Escrever cena a cena separando claramente `[NARRAÇÃO EM OFF]` (planos ilustrados/sem fala labial) vs. `[DIÁLOGO EM CENA]` (clipes Flow de `6–8s` com falas curtas).
+- Escrever cena a cena separando claramente `[NARRAÇÃO EM OFF]` (planos ilustrados/sem fala labial) vs. `[DIÁLOGO EM CENA]` (clipes de `8–10s` com falas curtas de `10–14` palavras).
+- **Regra "1 Problema Único + Vínculo Causal Direto":** em episódios curtos (`~3–5 min`), proibido empilhar 2 problemas concorrentes ou deixar o nexo problema→solução implícito. Declarar no topo do Gate 1 a cadeia **`Problema Único → Por que a Solução o resolve diretamente → Prova Visual na cena`**, cortando `20–30%` de narração redundante (*se a imagem mostra, a narração cala ou adiciona dado novo*) e variando o arco narrativo entre episódios.
 - Aplicar checklist anti-erro antes de gerar mídia.
 
 > **GATE 1 (Aprovação Criativa):** Apresente Bíblia/atualizações, roteiro e storyboard para aprovação antes de gerar imagens, vozes ou clipes.
@@ -41,14 +42,15 @@ Esteira completa e validada em produção real para transformar histórias/livro
 > **GATE 2 (Aprovação de Mídia-Base):** Apresente keyframes e amostras de voz/trilha antes de gerar os clipes 3D.
 
 ### Fase 5 — Animação & Lip-Sync (**1ª Opção: Gemini Web — Neon Alto** | *2ª Opção: Google Flow / Veo 3.1*)
-- **1ª Opção Oficial (Validada no Ep. 06 — 100% de aprovação de primeira):** gerar clipes via **Gemini Web (modelo Neon no modo Alto)** anexando o Start Frame `cena_XX.jpg` com o Template V2. Entrega **`10s` (`24fps`, `AAC 48kHz`, zero marca-d'água)**, melhor aderência de direção de câmera, física de objetos mais estável e menos troca de falante; na montagem (Fase 6), o FFmpeg aplica upscale `Lanczos` limpo de `720p` → `1080p`.
+- **1ª Opção Oficial:** gerar clipes via **Gemini Web (modelo Neon no modo Alto)** anexando o Start Frame `cena_XX.jpg` com Template V2 + Blindagem Anti-Morphing. Entrega **`10s` (`24fps`, `AAC 48kHz`, zero marca-d'água)**, melhor aderência de câmera, física estável e menos troca de falante; na montagem (Fase 6), o FFmpeg aplica upscale `Lanczos` limpo de `720p` → `1080p`.
 - **2ª Opção / Fallback (Google Flow — Veo 3.1):** usar quando a cota diária do Gemini Web encerrar; conferir manualmente **`Veo 3 / Veo 3.1`**, **`16:9`**, **`1080p`** e **`8s`** em **Frames to Video**.
 - Gerar apenas as cenas com atuação/diálogo; manter narrações descritivas em planos limpos sem fala labial (que depois também abastecem os Teasers!).
 - **Checklist Obrigatório de Geração (Antes de Gastar Créditos):**
-  1. **Start Frame Obrigatório:** anexar sempre o keyframe 3D aprovado (`cena_XX.jpg`).
-  2. **Blindagem Vocal Explícita no Prompt:** incluir sempre **gênero + idade + timbre + exclusão explícita** (ex.: `unmistakable 9-year-old Brazilian BOY voice, male child voice, NOT female, NOT adult` para Apoêna; `deep, theatrical, raspy ADULT MALE villain voice` para Barão Cinza).
+  1. **Start Frame & Anti-Morphing de Fundo (Trava de Tripé):** anexar o keyframe aprovado (`cena_XX.jpg`) iniciando o prompt com `Animate the EXACT attached start frame on a locked-off static tripod camera (zero camera drift, zero background redesign). Keep 100% of the background, lighting, sky, and stationary objects unchanged from the attached image.` Nunca re-descrever o cenário nem usar negações no corpo do prompt (deixar restrições curtas só em `Exclude:`).
+  2. **Blindagem Vocal Explícita no Prompt:** incluir sempre **gênero + idade + timbre + exclusão explícita** (ex.: `unmistakable 9-year-old child BOY voice, male child voice, NOT female, NOT adult` para protagonista jovem; `deep, theatrical, raspy ADULT MALE villain voice` para vilão cômico).
   3. **1 Falante por Cena & Zero Texto:** declarar claramente qual personagem fala, manter ouvintes com estado físico positivo fechado (nunca usar `"does not talk"`), terminando com `Exclude: subtitles, on-screen text, background music...`
-  4. **Cinturão Anti-Desperdício:** se o visual/lip-sync vier excelente mas o timbre da voz variar, **não regerar** — corrigir na Fase 7 via re-dublagem cirúrgica anti-drift (`Gemini TTS` da Bíblia + `-c:v copy`).
+  4. **Anti-Pop-in, Quantificação OpenCV & Auditoria em 4 Eixos:** evitar figurantes humanos minúsculos (`< 6%` da altura do quadro) no fundo de keyframes animados. Na auditoria de cada clipe, validar via OpenCV **`diff_f0_vs_keyframe <= 25`** e **`diff_bg_lateral <= 6`**, e inspecionar `t=0s`, `t=5s` e `t=9s` em **4 eixos**: `Lip-sync`, `Objetos (sem sumiço/duplicação)`, `Fundo esquerdo/direito (zero pop-in/pop-out)` e `Identidade/Continuidade`.
+  5. **Cinturão Anti-Desperdício:** se o visual/lip-sync vier excelente mas o timbre da voz variar, **não regerar** — corrigir na Fase 7 via re-dublagem cirúrgica anti-drift (`Gemini TTS` da Bíblia + `-c:v copy`).
 
 ### Fase 6 — Embalagem Lossless (HyperFrames + FFmpeg `-c copy`)
 - Sempre preservar o vídeo original em `youtube2/` antes de embalar.
