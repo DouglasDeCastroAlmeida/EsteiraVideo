@@ -35,13 +35,13 @@ Siga estritamente `AGENTS.md`, `config/studio.json`, `docs/MARCA.md`, `docs/CATA
 
 ### 2. Instagram Reels (`channels.instagram.handle`) & Outras Redes Verticais
 - Use os arquivos finais de `paths.delivery_shorts_dir` (`1080x1920`, Zero Boca Muda, legendas verbatim).
-- **Publicação automatizada no Instagram:** use `scripts/publicar_instagram.py` (*Resumable Upload* via `rupload.facebook.com`, sem servidor de mídia) ou agende na VPS em `channels.instagram.vps_scheduler_dir` via `crontab` (atenção ao fuso `channels.instagram.vps_timezone` vs. fuso local).
+- **Publicação automatizada no Instagram:** use `scripts/publicar_instagram.py` (*Resumable Upload* via `rupload.facebook.com`, sem servidor de mídia) ou agende na VPS em `channels.instagram.vps_scheduler_dir` via `crontab` (atenção ao fuso `channels.instagram.vps_timezone` vs. fuso local). **Trava de Codec Meta-Safe:** validar antes do envio que o MP4 usa `libx264`, `-pix_fmt yuv420p`, `-color_range tv`, bitrate `<= 3.8 Mbps` (`-maxrate 4400k`) e `-movflags +faststart`; nunca subir `yuvj420p` acima de `5 Mbps` (causa `HTTP 400 ProcessingFailedError` no `rupload`).
 - **Regra de Funil (1 Destino Único):** toda legenda e CTA em redes de descoberta deve apontar para **1 único destino principal** (episódio completo no canal principal `channels.youtube.handle`), sem diluir cliques entre múltiplos links; não abrir novos canais (ex.: TikTok) enquanto o funil primário não comprovar conversão.
 - **Legenda nativa:** gancho/conflito em 1 linha + 1 pergunta direta de engajamento + CTA único no fim para `channels.youtube.handle` + 5–8 hashtags de nicho.
 
 ### 3. Triagem & Resposta de Comentários (Instagram + YouTube com Aprovação Humana)
 - Use `scripts/gerenciar_comentarios.py` (`--listar --json`, `--responder-um` e marcação `IGNORADO` com trava idempotente em `<paths.launch_dir>/comentarios_respondidos.json`) respeitando `<paths.launch_dir>/perfis_conhecidos.json` (tom próximo/natural para família e amigos; funil de 1 destino para visitantes novos).
-- **Automação 24×7 na VPS via `agy remote-control`:** rode o `schedule` nativo (`IsDaemon: true`) **dentro da própria sessão** do chat dedicado na VPS (nunca via `agy -p` externo, que fica fora do cache mobile/web). Exija sempre aprovação humana (`Aprovado`) antes de responder; marque comentários negativos/trolls como `IGNORADO` para não reaparecerem.
+- **Automação 24×7 na VPS via `agy remote-control`:** rode o `schedule` nativo (`IsDaemon: true`) **dentro da própria sessão** do chat dedicado na VPS (nunca via `agy -p` externo, que fica fora do cache mobile/web). Com `antigravity-cli-daemon.service` + `Linger=yes` ativos no usuário de automação, os agendamentos `IsDaemon: true` sobrevivem ao reboot da VPS — sempre confira `manage_task (list)` antes de recriar para não duplicar. Exija sempre aprovação humana (`Aprovado`) antes de responder; marque comentários negativos/trolls como `IGNORADO` para não reaparecerem.
 
 ### 4. Rotina em Lote & Atualização de Catálogo (`/status-rotina`)
 - Ao receber *"rodar pendências do Studio"* ou `/status-rotina`:

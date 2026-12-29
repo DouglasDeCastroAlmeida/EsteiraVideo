@@ -46,7 +46,7 @@ flowchart TD
 | **`Single-Writer`** | Regra de dono único por arquivo | `AGENTS.md` | Apenas 1 Estação edita cada arquivo crítico (ex.: Estação 1 edita `estado.json` 1–9; Estação 2 edita `site/*`; Estação 3 edita `lancamento/*`), evitando sobrescrita acidental. |
 | **`DLP` & Lista Branca** | *Data Loss Prevention* (prevenção de vazamento) | `scripts/publicar_motor.py` | Exporta somente arquivos autorizados e bloqueia o `push` se detectar qualquer API key, token, senha, IP ou termo privado da instância. |
 | **`Estratégia B` (`D0 / D+1 / D+2`)** | Cadência de lançamento multicanal | `lancamento/agenda_distribuicao.md` | Publica o Episódio `16:9` primeiro (`D0`), o Short aventura no dia seguinte (`D+1`) e o Reel família em `D+2` (`+2h` no Instagram), permitindo vincular *Vídeo relacionado* desde o minuto 0. |
-| **Anti-Pop-in & Anti-Morphing** | Travas de consistência visual em vídeo IA | `novel-series-studio` + `produzir-ep` | Impede figurantes minúsculos (`<6%` da altura) no fundo e trava câmera/cenário via prompt + validação OpenCV (`diff_f0 <= 25`, `diff_bg <= 6`). |
+| **Anti-Pop-in, Anti-Morphing & Anti-Eco** | Travas de consistência visual e vocal em vídeo IA | `novel-series-studio` + `produzir-ep` + `scripts/validar_prompts_video.py` | Impede figurantes minúsculos (`<6%`), bloqueia re-descrição de cenário, homógrafos PT-BR e eco via linter automático (`validar_prompts_video.py`), exige 1 chat novo por clipe no Gemini Web e valida via OpenCV (`diff_f0 <= 25`, `diff_bg <= 6`). |
 | **Zero Boca Muda & Verbatim** | Padrão de qualidade para cortes `9:16` | `novel-series-studio` | Teasers com narração em off usam só planos sem personagens mexendo a boca e legendas 100% palavra por palavra com caixa escura. |
 | **Anti-Drift (`-c:v copy`)** | Correção cirúrgica de áudio sem regerar vídeo | `novel-series-studio` | Corrige timbre/fala isolada lendo `[0:a]` direto do MP4 com `aresample=async=1:first_pts=0`, preservando vídeo original sem perda e sem gastar créditos. |
 | **Esteira Matt Pocock** | Fluxo disciplinado de engenharia de software (Site) | `site-deploy` | Sequência obrigatória: `grill-me → to-spec → to-tickets → implement/tdd → code-review → merge aprovado`. |
@@ -79,7 +79,7 @@ flowchart TD
 | Comando | O que faz | Quando usar | O que entrega |
 | :--- | :--- | :--- | :--- |
 | **`/status-site`** | Audita site ao vivo (`HTTP 200`), saúde do container Docker na VPS, Git local e compara `CATALOGO.md` × site publicado | Antes de atualizar o site ou na revisão semanal | Painel BLUF com divergências Catálogo → Site |
-| **`/site-deploy`** | Atualiza, testa e publica o site seguindo obrigatoriamente a **esteira Matt Pocock** (`grill-me → spec → tickets → TDD → code-review → merge aprovado → deploy.sh`) | Em lote semanal pós-estreias ou ao evoluir páginas do site | Branch testada, merge aprovado no GitHub e produção validada (`HTTP 200`) |
+| **`/site-deploy`** | Atualiza, testa e publica o site seguindo obrigatoriamente a **esteira Matt Pocock** (`grill-me → spec → tickets → TDD → code-review → merge aprovado → deploy sem root via web.vps_deploy_script`) | Em lote semanal pós-estreias ou ao evoluir páginas do site | Branch testada, merge aprovado no GitHub e produção validada (`HTTP 200`) |
 
 ### Estação 3 — Agente de Distribuição & Redes *(YouTube, Instagram, Cron VPS & Comentários)*
 | Comando | O que faz | Quando usar | O que entrega |
@@ -101,10 +101,10 @@ flowchart TD
 | :-: | :--- | :--- | :--- | :--- |
 | **0** | Estação 0 | Criar cadeia `HO` | Orquestrador gera 3 hand-offs encadeados (`Produção → Distribuição → Site`) | `validar_estado.py` (`0` erros) |
 | **1–2** | Estação 1 | `/novo-episodio` | Scaffold, `estado.json`, roteiro enxuto, Cadeia Causal Única e storyboard | **Gate 1** (aprovação humana) |
-| **3–5** | Estação 1 | `/produzir-ep` | 10 Keyframes 3D + Folha de Contato (Anti-Pop-in) + Áudios TTS + Prompts V2 Anti-Morphing | **Gate 2** (aprovação humana) |
-| **6** | Estação 1 | `/produzir-ep` | Geração de clipes (**Gemini Web Neon Alto** / Flow fallback) + OpenCV `diff_f0<=25` + auditoria 4 eixos | Aprovação de clipes |
+| **3–5** | Estação 1 | `/produzir-ep` | 10 Keyframes 3D + Folha de Contato (Anti-Pop-in) + Áudios TTS + Prompts V2 validados por `validar_prompts_video.py` | **Gate 2** (aprovação humana) |
+| **6** | Estação 1 | `/produzir-ep` | Geração de clipes (**1 chat novo/clipe no Gemini Web Neon Alto** / Flow fallback) + OpenCV `diff_f0<=25` + auditoria 4 eixos | Aprovação de clipes |
 | **7–8** | Estação 1 | `/produzir-ep` | Montagem OpenCV sub-pixel + HyperFrames (`-c copy`) + End Card (`?`) + `.srt` manual + QA Duplo | **Gate 3** (aprovação humana) |
-| **9** | Estação 1 | `/produzir-ep` | 2 cortes `9:16` (`short_aventura` + `reel_familia`, frame `0` iluminado, 1 destino) + Thumb `1280x720` + `LEDGER` | Fecha `HO` da Estação 1 |
+| **9** | Estação 1 | `/produzir-ep` | 2 cortes `9:16` Meta-safe (`yuv420p tv`, `<=3.8 Mbps`, `+faststart`, frame `0` iluminado) + Thumb `1280x720` + `LEDGER` | Fecha `HO` da Estação 1 |
 | **10** | Estação 3 | `/distribuir` | Gate `Metadados × Vídeo`, upload YouTube + `.srt` `serving` + agendamento Estratégia B (`D0/D+1/D+2`) + VPS Reels | Fecha `HO` da Estação 3 |
 | **11** | Estação 3 | `/status-rotina` | Pós-estreia no YouTube Studio (*Vídeo relacionado* + comentário fixado) + coleta de métricas + triagem diária de comentários (`agy` VPS) | Rotina contínua |
 | **12** | Estação 2 | `/site-deploy` | Atualiza site em lote na esteira Matt Pocock + testes de contrato + deploy isolado VPS | Merge aprovado → Fecha `HO` Site |

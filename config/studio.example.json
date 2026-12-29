@@ -41,8 +41,9 @@
     "url": "https://seudominio.com.br",
     "repo_url": "https://github.com/seu-usuario/seu-site",
     "vps_host": "SEU_IP_VPS",
-    "vps_user": "root",
-    "vps_deploy_script": "/opt/meu-site/deploy.sh",
+    "vps_user": "dev",
+    "vps_app_dir": "/opt/meu-site",
+    "vps_deploy_script": "sudo -n /usr/local/sbin/publicar-meu-site",
     "vps_container_name": "meu_site_web",
     "vps_caddy_file": "/etc/caddy/sites/meu-site.caddy",
     "vps_protected_dirs": []

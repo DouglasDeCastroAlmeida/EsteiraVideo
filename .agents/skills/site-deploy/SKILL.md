@@ -31,8 +31,9 @@ Siga estritamente `AGENTS.md`, `config/studio.json`, `site/DESIGN.md`, `modern-w
 4. **Versionamento Git Seguro (Rollback) e Deploy Isolado:**
    - Trabalhe em branch dedicada com commits limpos e atômicos em `paths.site_dir` (`web.repo_url`) para permitir rollback seguro a qualquer versão anterior.
    - Faça merge e push na `branch main` **somente após `code-review` e aprovação expressa do usuário**.
-   - Após o merge aprovado, execute na VPS (`web.vps_user@web.vps_host` usando `secrets_refs.ssh_key_path`): `web.vps_deploy_script`.
-   - Valide `HTTP 200 OK` em `web.url`.
+   - **Publicação na VPS (somente com aprovação expressa do usuário):** execute via usuário não-root configurado em `config/studio.json`: `ssh <web.vps_user>@<web.vps_host> "<web.vps_deploy_script>"` (ex.: `sudo -n /usr/local/sbin/publicar-<projeto>`). **Nunca** use acesso `root`, scripts legados de deploy manual, nem altere dono ou permissões de pastas.
+   - **Em caso de falha no deploy:** pare imediatamente e mostre o erro ao usuário (se `git pull` recusar por mudanças locais, **nunca** use `git reset`, `checkout` nem `stash`).
+   - Confirme o commit publicado na VPS (`git -c safe.directory=<web.vps_app_dir> -C <web.vps_app_dir> log -1 --oneline`) e valide `HTTP 200 OK` + mudança visível em `web.url`.
 5. **Registro de Aprendizados:** documente correções novas em `docs/APRENDIZADOS.md`.
 
 ## Guardrail de Infraestrutura

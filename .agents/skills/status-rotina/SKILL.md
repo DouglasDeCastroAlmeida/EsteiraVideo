@@ -32,4 +32,4 @@ description: >-
    - Se houver pendências e o usuário aprovar (ou se o comando já pedir execução direta), delegar ao subagente `browser` para executar em lote no YouTube Studio.
 5. **Atualizar Documentos & Entregar Painel BLUF:**
    - Atualizar `<paths.launch_dir>/agenda_distribuicao.md`, `docs/CATALOGO.md` e registrar novos aprendizados em `docs/APRENDIZADOS.md`.
-   - Responder com uma tabela enxuta: **Publicado/Concluído** | **Agendado (YouTube/VPS)** | **Pendências Executadas ou Aguardando Ação**.
+   - Responder com: (a) tabela resumida de **Publicado/Concluído** e **Pendências**, e (b) **tabela detalhada linha por linha de todos os próximos agendamentos futuros (YouTube + Instagram VPS)** com Data/Hora BRT, Item, Plataforma e ID/Status (nunca comprimir episódios futuros numa única linha).

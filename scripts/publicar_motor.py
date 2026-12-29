@@ -55,6 +55,7 @@ ENGINE_FILES = {
     "docs/arquitetura_agencia.html": "docs/arquitetura_agencia.html",
     "scripts/coletar_chats.py": "scripts/coletar_chats.py",
     "scripts/publicar_motor.py": "scripts/publicar_motor.py",
+    "scripts/validar_prompts_video.py": "scripts/validar_prompts_video.py",
 }
 
 # Padrões regex de credenciais que bloqueiam 100% qualquer exportação
